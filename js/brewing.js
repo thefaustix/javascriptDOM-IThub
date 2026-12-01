@@ -32,12 +32,13 @@ function showSlides(n) {
     if (slideIndex >= 3) {
         liquid.style.height = '83%';
         steam.classList.add('active');
-        document.querySelector('#fill-caption').textContent = '83%';
     } else {
         liquid.style.height = '0';
         steam.classList.remove('active');
-        document.querySelector('#fill-caption').textContent = '00%';
     }
+    
+    document.querySelector('#fill-caption').textContent =
+        (slideIndex / slides.length) * 100 + '%';
     if (slideIndex === 2 || slideIndex === 3) {
         leaves.style.opacity = '1';
     } else {
